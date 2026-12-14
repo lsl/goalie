@@ -1,0 +1,6 @@
+{
+  "name": "goalie",
+  "owner": { "name": "Louis Laugesen" },
+  "description": "Goalie, a Claude Code mod that keeps sessions on task.",
+  "plugins": [{ "name": "goalie", "source": "./" }]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "goalie",
+  "version": "0.1.0",
+  "description": "The session's goal and the tree of steps that block it, shown in a pane, so Claude keeps working toward the goal instead of stopping once the last question is answered.",
+  "types": "./types/index.d.ts"
+}

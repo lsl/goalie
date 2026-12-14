@@ -16,7 +16,6 @@ Each step is blocked by the steps indented under it. Closing them frees the step
 
 - **The tree on every message**, so Claude keeps the goal through long sessions and compactions.
 - **A stop check** that sends Claude back once if it stops with the goal still open.
-- **The session title** leads with `(3)` while steps are open and `(done)` once the goal is met, so you can see which sessions to archive.
 - **A pane**, from the `goalie` button in the prompt footer, showing the whole tree. Tick or drop steps, put one in the chat, or fork a session for it.
 - **`/goalie`** prints the tree in the chat.
 

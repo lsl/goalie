@@ -407,23 +407,6 @@ export const moveSteps =
     return { value: { ...value, steps }, problems }
   }
 
-// A mark this mod put at the head of the title, so it is replaced rather than
-// stacked: "(2) (3) Fix it", "(done) (2) Fix it".
-const COUNT_PREFIX = /^\((\d+|done|no goal)\) /
-
-// The title with the goal's state in front: the open step count while it's
-// open, "(done)" once it's met, "(no goal)" when there's none (or it was
-// dropped), so the sidebar shows at a glance a session with nothing to steer by.
-export const withCount = (title: string, value: GoalTree): string => {
-  const bare = title.replace(COUNT_PREFIX, '')
-  const root = rootOf(value)
-  if (root === undefined || root.status === 'dropped') {
-    return `(no goal) ${bare}`
-  }
-
-  return root.status === 'done' ? `(done) ${bare}` : `(${openCount(value)}) ${bare}`
-}
-
 // The footer button's count: open steps, "done" once the goal's met, "none"
 // when there isn't one.
 const footerLabel = (value: GoalTree): string => {
@@ -708,26 +691,6 @@ export const register: Register = on => {
     const value = await read($, tree)
 
     return next({ ...e, context: [...(e.context ?? []), summarise(value)] })
-  })
-
-  // The session's title leads with the goal's state, "(3) Fix the login flow",
-  // so the sidebar shows at a glance which sessions have work left, and which
-  // have no goal at all, without opening each. The title can only be set where
-  // a prompt is submitted (the settings hooks' UserPromptSubmit), so it lags by
-  // a turn. A session with no title yet is left alone, as a title of the count
-  // alone would stand in for its real one.
-  on('classic.UserPromptSubmit', async ($, e, next) => {
-    const result = await next(e)
-    const title = e.session_title
-    if (title === undefined || title.trim() === '') {
-      return result
-    }
-    const counted = withCount(title, await read($, tree))
-    if (counted === title) {
-      return result
-    }
-
-    return { ...result, sessionTitle: counted }
   })
 
   // Claude stopping with the goal open is sent back once to check itself

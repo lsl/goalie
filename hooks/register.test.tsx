@@ -149,27 +149,6 @@ test('move reorganises the tree without renumbering', async ($, on) => {
   expect(String(loop.result).split('\n')[0]).toBe('#2 can\'t move under itself or one of its own blockers.')
 })
 
-test('the title shows the goal state, and no goal says so', async ($, on) => {
-  engine(on)
-  on('classic.UserPromptSubmit', () => ({}))
-  await start($)
-
-  const none = await $.classic.UserPromptSubmit({ prompt: 'hi', session_title: 'Fix the login' })
-  expect(none.sessionTitle).toBe('(no goal) Fix the login')
-
-  await seed($)
-  const open = await $.classic.UserPromptSubmit({ prompt: 'hi', session_title: '(no goal) Fix the login' })
-  expect(open.sessionTitle).toBe('(5) Fix the login')
-
-  await $.tool.call({ tool: TOOL, action: 'drop', ids: [2, 3] })
-  await $.tool.call({ tool: TOOL, action: 'done', ids: [1] })
-  const met = await $.classic.UserPromptSubmit({ prompt: 'hi', session_title: '(5) Fix the login' })
-  expect(met.sessionTitle).toBe('(done) Fix the login')
-
-  const untitled = await $.classic.UserPromptSubmit({ prompt: 'hi' })
-  expect(untitled.sessionTitle).toBeUndefined()
-})
-
 test('stopping with the goal open is sent back once', async ($, on) => {
   engine(on)
   on('classic.Stop', () => ({}))
